@@ -1,0 +1,320 @@
+student result
+
+
+
+name = input("Enter Name: ")
+roll = input("Enter Roll No: ")
+
+n = int(input("Enter number of subjects: "))
+
+total = 0
+
+for i in range(n):
+    marks = int(input("Enter marks: "))
+    total += marks
+
+percentage = total / n
+
+if percentage >= 40:
+    result = "Pass"
+else:
+    result = "Fail"
+
+print("\nStudent Result")
+print("Name:", name)
+print("Roll No:", roll)
+print("Total Marks:", total)
+print("Percentage:", percentage)
+print("Result:", result)
+
+
+
+
+sales performance
+
+
+def grade(avg):
+    if avg >= 50000:
+        return "A"
+    elif avg >= 30000:
+        return "B"
+    else:
+        return "C"
+
+name = input("Enter Name: ")
+eid = input("Enter ID: ")
+
+n = int(input("Enter months: "))
+
+sales = []
+total = 0
+
+for i in range(n):
+    s = int(input("Enter sales: "))
+    sales.append(s)
+    total += s
+
+avg = total / n
+
+print("\nSales Report")
+print("Name:", name)
+print("ID:", eid)
+
+for s in sales:
+    if s >= 30000:
+        print(s, "- Target Met")
+    else:
+        print(s, "- Target Not Met")
+
+print("Total:", total)
+print("Average:", avg)
+print("Grade:", grade(avg))
+
+
+
+
+
+
+
+
+student progress track
+
+
+
+class Student:
+    def __init__(self, name, roll, marks):
+        self.name = name
+        self.roll = roll
+        self.marks = marks
+
+    def total(self):
+        return sum(self.marks)
+
+    def percentage(self):
+        return self.total() / len(self.marks)
+
+    def result(self):
+        for m in self.marks:
+            if m < 40:
+                return "Fail"
+        return "Pass"
+
+    def grade(self):
+        p = self.percentage()
+        if p >= 75:
+            return "A"
+        elif p >= 50:
+            return "B"
+        else:
+            return "C"
+
+    def display(self):
+        print("\nStudent Report")
+        print("Name:", self.name)
+        print("Roll No:", self.roll)
+        print("Total:", self.total())
+        print("Percentage:", self.percentage())
+        print("Result:", self.result())
+        print("Grade:", self.grade())
+
+
+name = input("Enter Name: ")
+roll = input("Enter Roll No: ")
+
+n = int(input("Enter number of subjects: "))
+
+marks = []
+for i in range(n):
+    marks.append(int(input("Enter marks: ")))
+
+s = Student(name, roll, marks)
+s.display()
+
+
+
+
+
+
+
+
+digital wallet
+
+
+
+
+
+class Wallet:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print("Deposited:", amount)
+
+class DigitalWallet(Wallet):
+    def withdraw(self, amount):
+        try:
+            if amount > self.balance:
+                raise Exception("Insufficient Balance")
+            
+            self.balance -= amount
+            print("Withdrawn:", amount)
+
+        except Exception as e:
+            print("Error:", e)
+
+    def show(self):
+        print("Balance:", self.balance)
+
+
+b = int(input("Enter balance: "))
+
+w = DigitalWallet(b)
+
+d = int(input("Enter deposit amount: "))
+w.deposit(d)
+
+wd = int(input("Enter withdraw amount: "))
+w.withdraw(wd)
+
+w.show()
+
+
+
+
+
+
+
+manage employee
+
+
+
+# Write employee salary records
+
+file = open("salary.txt", "w")
+
+n = int(input("Enter number of employees: "))
+
+for i in range(n):
+    name = input("Enter employee name: ")
+    salary = input("Enter salary: ")
+    
+    file.write(name + " - " + salary + "\n")
+
+file.close()
+
+# Read and display records
+
+file = open("salary.txt", "r")
+
+print("\nEmployee Salary Records")
+print(file.read())
+
+file.close()
+
+
+
+
+
+
+
+numpy array
+
+
+
+import numpy as np
+
+# Create NumPy array
+marks = np.array([78, 85, 90, 67, 88])
+
+# Display array
+print("Marks Array:", marks)
+
+# Indexing and slicing
+print("First Mark:", marks[0])
+print("Last Two Marks:", marks[-2:])
+
+# Statistical operations
+print("Average Marks:", np.mean(marks))
+print("Highest Marks:", np.max(marks))
+print("Lowest Marks:", np.min(marks))
+
+# NumPy advantage
+print("Marks + 5 Grace:", marks + 5)
+
+
+
+
+
+
+
+pandas
+
+
+
+
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("SampleSuperstore.csv")
+
+# Display records
+print("First 5 Records")
+print(df.head())
+
+# Dataset structure
+print("\nDataset Info")
+print(df.info())
+
+# Sales statistics
+print("\nSales Statistics")
+print("Total Sales:", df["Sales"].sum())
+print("Average Sales:", df["Sales"].mean())
+print("Maximum Sales:", df["Sales"].max())
+print("Minimum Sales:", df["Sales"].min())
+
+# Sales by Category
+print("\nSales by Category")
+print(df.groupby("Category")["Sales"].sum())
+
+# Sales by Segment
+print("\nSales by Segment")
+print(df.groupby("Segment")["Sales"].sum())
+
+# Top-performing orders
+print("\nTop 5 Orders")
+print(df.nlargest(5, "Sales")[["Order ID", "Sales"]])
+
+# Filter records
+print("\nSales Greater Than 500")
+print(df[df["Sales"] > 500])
+
+
+
+
+
+
+
+visualisation 
+
+
+
+import matplotlib.pyplot as plt
+
+# Monthly sales data
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+sales = [20000, 25000, 18000, 30000, 28000, 35000]
+
+# Line Graph
+plt.plot(months, sales, marker='o')
+plt.title("Monthly Sales Trend")
+plt.xlabel("Months")
+plt.ylabel("Sales")
+plt.show()
+
+# Bar Chart
+plt.bar(months, sales)
+plt.title("Monthly Sales Comparison")
+plt.xlabel("Months")
+plt.ylabel("Sales")
+plt.show()
