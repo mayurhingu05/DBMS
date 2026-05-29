@@ -1,0 +1,370 @@
+exp1
+1) Addition
+MOV 30H,#25H
+MOV 31H,#20H
+MOV A,30H
+ADD A,31H
+MOV 32H,A
+HERE: SJMP HERE
+END
+
+2) Subtraction
+MOV 30H,#25H
+MOV 31H,#20H
+CLR C
+MOV A,30H
+SUBB A,31H
+MOV 32H,A
+HERE: SJMP HERE
+END
+
+3) Multiplication
+MOV 31H,#25H
+MOV 32H,#03H
+MOV A,31H
+MOV B,32H
+MUL AB
+MOV 33H,A
+MOV 34H,B
+HERE: SJMP HERE
+END
+
+4) Division
+MOV 30H,#50H
+MOV 31H,#10H
+MOV A,30H
+MOV B,31H
+DIV AB
+MOV 32H,A
+MOV 33H,B
+HERE: SJMP HERE
+END
+
+exp2  Packed BCD to Binary
+
+ORG 0000H
+
+MOV 30H,#45H
+MOV A,30H
+MOV R0,A
+ANL A,#0FH
+MOV R1,A
+MOV A,R0
+ANL A,#0F0H
+SWAP A
+MOV B,#0AH
+MUL AB
+ADD A,R1
+MOV 31H,A
+
+HERE: SJMP HERE
+
+END
+
+
+Binary to Packed BCD 
+
+MOV A,#2DH
+
+MOV B,#0AH
+
+DIV AB
+
+SWaP A
+
+ANL A,#0F0H
+
+ORL A,B
+
+MOV 31H,A
+
+HERE : SJMP HERE
+
+END 
+
+
+
+  ASCII to Binary  
+
+ORG 0000H
+MOV 40H,#'7'
+MOV A,40H
+CLR C
+SUBB A,#30H
+MOV 41H,A
+HERE: SJMP HERE
+
+exp 3 square wave
+
+        ORG 0000H
+
+REPEAT:
+
+        CPL P2.3       
+
+        LCALL DELAY    
+
+        SJMP REPEAT      
+
+ 
+
+DELAY:
+
+        MOV TMOD, #10H  
+
+        MOV TL1, #33H   
+
+        MOV TH1, #0FEH 
+
+        SETB TR1        
+
+BACK:
+
+        JNB TF1, BACK    ; wait here until overflow (TF1=1)
+
+        CLR TR1          ; stop timer
+
+        CLR TF1          ; clear overflow flag manually
+
+        RET
+
+        END
+
+exp 4 uart
+
+        ORG 0000H
+
+        MOV SCON, #50H   
+
+        MOV TMOD, #20H   
+
+        MOV TH1, #0FDH   
+
+        SETB TR1        
+
+MAIN:
+
+        MOV A, #'H'     
+
+        LCALL SEND   
+
+        MOV A, #'E'
+
+        LCALL SEND
+
+        MOV A, #'L'
+
+        LCALL SEND
+
+        MOV A, #'L'
+
+        LCALL SEND
+
+        MOV A, #'O'
+
+        LCALL SEND
+
+        SJMP MAIN     
+
+SEND:
+
+        MOV SBUF, A      
+
+WAIT:
+
+        JNB TI, WAIT     
+
+        CLR TI           
+
+        RET
+
+ END
+
+
+
+exp 5 ARM Arithmetic
+
+ 
+
+#include <stdio.h>
+
+int a = 20, b = 10;
+int add_i, sub_i, mul_i, div_i;
+
+float x = 12.5f, y = 2.5f;
+float add_f, sub_f, mul_f, div_f;
+
+int main()
+{
+    add_i = a + b;
+    sub_i = a - b;
+    mul_i = a * b;
+    div_i = a / b;
+
+    add_f = x + y;
+    sub_f = x - y;
+    mul_f = x * y;
+    div_f = x / y;
+
+    while(1);
+}
+
+
+
+exp6 String Handling Functions in C
+
+#include <stdio.h>
+
+void str_copy(char dest[], char src[])
+{
+    int i = 0;
+    while(src[i] != '\0')
+    {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0';
+}
+
+int str_compare(char s1[], char s2[])
+{
+    int i = 0;
+    while(s1[i] == s2[i])
+    {
+        if(s1[i] == '\0')
+            return 0;
+        i++;
+    }
+
+    if(s1[i] > s2[i])
+        return 1;
+    else
+        return -1;
+}
+
+void str_reverse(char src[], char dest[])
+{
+    int i = 0, j;
+
+    while(src[i] != '\0')
+        i++;
+
+    for(j = 0; j < i; j++)
+        dest[j] = src[i-j-1];
+
+    dest[j] = '\0';
+}
+
+int main()
+{
+    char src[] = "ARM STRING DEMO";
+    char copy[50];
+    char rev[50];
+
+    str_copy(copy, src);
+    str_reverse(src, rev);
+
+    printf("Original: %s\n", src);
+    printf("Copy: %s\n", copy);
+    printf("Reverse: %s\n", rev);
+
+    return 0;
+}
+
+
+
+
+exp 7 running led
+
+#include "pico/stdlib.h"
+
+int ledPins[4] = {2,3,4,5};
+
+int main() {
+    stdio_init_all();
+
+    for(int i=0;i<4;i++){
+        gpio_init(ledPins[i]);
+        gpio_set_dir(ledPins[i], GPIO_OUT);
+    }
+
+    while(1){
+        for(int i=0;i<4;i++){
+            for(int j=0;j<4;j++){
+                gpio_put(ledPins[j], 0);
+            }
+
+            gpio_put(ledPins[i], 1);
+            sleep_ms(500);
+        }
+    }
+}
+exp 7
+
+binary counter
+
+#include "pico/stdlib.h"
+
+int ledPins[4] = {2,3,4,5};
+
+int main() {
+    stdio_init_all();
+
+    for(int i=0;i<4;i++){
+        gpio_init(ledPins[i]);
+        gpio_set_dir(ledPins[i], GPIO_OUT);
+    }
+
+    while(1){
+        for(int count=0; count<16; count++){
+            for(int j=0; j<4; j++){
+                int bit = (count >> j) & 1;
+                gpio_put(ledPins[j], bit);
+            }
+            sleep_ms(500);
+        }
+    }
+}
+  Connection Details
+LED1 → GP2
+LED2 → GP3
+LED3 → GP4
+LED4 → GP5
+
+
+exp 8 use lcd as common pin  cathode
+
+#include "pico/stdlib.h"
+
+int segPins[7] = {0,1,2,3,4,5,6};
+
+int digits[10][7] = {
+  {1,1,1,1,1,1,0},
+  {0,1,1,0,0,0,0},
+  {1,1,0,1,1,0,1},
+  {1,1,1,1,0,0,1},
+  {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1},
+  {1,0,1,1,1,1,1},
+  {1,1,1,0,0,0,0},
+  {1,1,1,1,1,1,1},
+  {1,1,1,1,0,1,1}
+};
+
+int main() {
+    stdio_init_all();
+
+    for(int i=0;i<7;i++){
+        gpio_init(segPins[i]);
+        gpio_set_dir(segPins[i], GPIO_OUT);
+    }
+
+    while(1){
+        for(int d=0; d<10; d++){
+            for(int s=0; s<7; s++){
+                gpio_put(segPins[s], digits[d][s]);
+            }
+            sleep_ms(1000);
+        }
+    }
+}  
